@@ -732,12 +732,18 @@
     const parentFrameOffset = { left: 0, top: 0 };
     let hasParentFrame = false;
     let hasMovedMouse = false;
+    let isPointerInsideWidget = false;
     const smooth = { x: 0, y: 0 };
 
     window.addEventListener('pointermove', e => {
       mouse.x = hasParentFrame ? parentFrameOffset.left + e.clientX : e.clientX;
       mouse.y = hasParentFrame ? parentFrameOffset.top + e.clientY : e.clientY;
       hasMovedMouse = true;
+      isPointerInsideWidget = true;
+    });
+
+    document.addEventListener('pointerleave', () => {
+      isPointerInsideWidget = false;
     });
 
     function handleResize() {
@@ -761,7 +767,7 @@
         let targetX = 0;
         let targetY = 0;
 
-        if (!isTourActive && hasMovedMouse) {
+        if (!isTourActive && hasMovedMouse && !isPointerInsideWidget) {
           const rect = buddyCanvasContainer.getBoundingClientRect();
           const useParentCoords =
             hasParentFrame ||
@@ -831,6 +837,7 @@
         if (typeof e.data.frameTop === 'number' && Number.isFinite(e.data.frameTop)) parentFrameOffset.top = e.data.frameTop;
         hasParentFrame = true;
         hasMovedMouse = true;
+        isPointerInsideWidget = false;
       }
     });
 
