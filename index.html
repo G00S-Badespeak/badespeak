@@ -404,12 +404,19 @@
     let wavePulse = 0;
     let tourPopTimer = null;
     let tourBobTimer = null;
+    let lastBoundsMode = null;
+    let lastBoundsSentAt = 0;
 
-    function postWidgetBounds() {
+    function postWidgetBounds(force = false) {
+      const mode = isTourActive ? 'fullscreen' : 'corner';
+      const now = performance.now();
+      if (!force && mode === lastBoundsMode && now - lastBoundsSentAt < 250) return;
+      lastBoundsMode = mode;
+      lastBoundsSentAt = now;
       try {
         window.parent.postMessage({
           type: 'badespeak-buddy-bounds',
-          mode: isTourActive ? 'fullscreen' : 'corner'
+          mode
         }, '*');
       } catch (_) {}
     }
@@ -599,7 +606,7 @@
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setSize(initW, initH);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio * 1.5, 3));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18;
@@ -739,7 +746,6 @@
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
-      requestAnimationFrame(() => postWidgetBounds());
     }
     window.addEventListener('resize', handleResize);
 
@@ -822,7 +828,7 @@
     document.addEventListener('DOMContentLoaded', () => {
       buddyCanvasContainer.style.cursor = 'pointer';
       syncCanvasToAnchor(true);
-      postWidgetBounds();
+      postWidgetBounds(true);
     });
 
     window.addEventListener('load', () => {
