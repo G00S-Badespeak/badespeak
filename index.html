@@ -730,12 +730,13 @@
     const mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2 };
     const parentViewport = { width: window.innerWidth, height: window.innerHeight };
     const parentFrameOffset = { left: 0, top: 0 };
+    let hasParentFrame = false;
     let hasMovedMouse = false;
     const smooth = { x: 0, y: 0 };
 
     window.addEventListener('pointermove', e => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
+      mouse.x = hasParentFrame ? parentFrameOffset.left + e.clientX : e.clientX;
+      mouse.y = hasParentFrame ? parentFrameOffset.top + e.clientY : e.clientY;
       hasMovedMouse = true;
     });
 
@@ -750,7 +751,6 @@
     window.addEventListener('resize', handleResize);
 
     let clockTime = 0;
-    let hasParentFrame = false;
     const DEADZONE_RADIUS = 130;
 
     function animate() {
