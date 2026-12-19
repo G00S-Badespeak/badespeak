@@ -751,6 +751,7 @@
 
     let clockTime = 0;
     let hasParentFrame = false;
+    const DEADZONE_RADIUS = 130;
 
     function animate() {
       requestAnimationFrame(animate);
@@ -777,14 +778,22 @@
 
           const dx = mouse.x - centerX;
           const dy = mouse.y - centerY;
+          const dist = Math.hypot(dx, dy);
 
-          const spanX = Math.max((parentViewport.width || window.innerWidth) * 0.45, 320);
-          const spanY = Math.max((parentViewport.height || window.innerHeight) * 0.45, 260);
-          const normX = Math.max(-1, Math.min(1, dx / spanX));
-          const normY = Math.max(-1, Math.min(1, dy / spanY));
+          if (dist > Math.min(DEADZONE_RADIUS, Math.min(rect.width, rect.height) * 0.45)) {
+            const rangeX = useParentCoords
+              ? Math.max(parentViewport.width * 0.45, 280)
+              : Math.max(window.innerWidth * 0.45, 280);
+            const rangeY = useParentCoords
+              ? Math.max(parentViewport.height * 0.45, 240)
+              : Math.max(window.innerHeight * 0.45, 240);
 
-          targetX = normY * 0.28;
-          targetY = normX * 0.42;
+            const normX = Math.max(-1, Math.min(1, dx / rangeX));
+            const normY = Math.max(-1, Math.min(1, dy / rangeY));
+
+            targetX = normY * 0.28;
+            targetY = normX * 0.42;
+          }
         }
 
         smooth.x += (targetX - smooth.x) * 0.08;
