@@ -1,0 +1,383 @@
+/* === Basis & Hero-Styles === */
+html, body {
+margin: 0;
+padding: 0;
+width: 100%;
+min-height: 100vh;
+background-color: #f9f9f9;
+font-family: 'Inter', sans-serif;
+scroll-behavior: smooth;
+}
+
+.badespeak-hero {
+position: relative;
+width: 100%;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: flex-start;
+padding-top: 26vh;
+box-sizing: border-box;
+}
+
+.badespeak-title {
+margin: 0;
+font-size: clamp(3rem, 7.2vw, 6.2rem);
+font-weight: 600;
+letter-spacing: 0.14em;
+color: #6b6b68;
+text-transform: uppercase;
+line-height: 1;
+}
+
+.badespeak-subtext {
+position: absolute;
+left: 12vw;
+bottom: 9vh;
+margin: 0;
+font-size: clamp(1.1rem, 2vw, 1.9rem);
+font-weight: 800;
+letter-spacing: -0.02em;
+color: #6b6b68;
+text-transform: uppercase;
+}
+
+/* Standard-Seite (dunkel) */
+.badespeak-section {
+position: relative;
+width: 100%;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 80px 24px;
+box-sizing: border-box;
+background-color: #111116;
+color: #f4f4f6;
+}
+
+/* Variante für helle Seiten */
+.badespeak-section--light {
+background-color: #f9f9f9;
+color: #18181b;
+}
+
+.badespeak-section-inner {
+max-width: 800px;
+text-align: center;
+}
+
+.badespeak-section h2 {
+margin: 0 0 16px;
+font-size: clamp(2rem, 4vw, 3.2rem);
+font-weight: 700;
+letter-spacing: 0.04em;
+}
+
+.badespeak-section p {
+margin: 0;
+font-size: 1.1rem;
+line-height: 1.6;
+color: #a1a1aa;
+}
+
+.badespeak-section--light p {
+color: #52525b;
+}
+
+@media (max-width: 639px) {
+.badespeak-title {
+font-size: 2.6rem;
+letter-spacing: 0.08em;
+}
+.badespeak-subtext {
+left: 20px;
+bottom: 24px;
+font-size: 1.1rem;
+}
+}
+
+/* === Badespeak Buddy Styles === */
+.glass {
+background: rgba(16, 16, 22, 0.88);
+backdrop-filter: blur(18px);
+-webkit-backdrop-filter: blur(18px);
+border: 1px solid rgba(255, 255, 255, 0.12);
+box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+#tour-backdrop {
+position: fixed;
+inset: 0;
+z-index: 40;
+background: rgba(18, 18, 28, 0.55);
+backdrop-filter: blur(14px);
+-webkit-backdrop-filter: blur(14px);
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#tour-backdrop.is-active {
+opacity: 1;
+pointer-events: auto;
+}
+
+#buddy-widget-root {
+position: fixed;
+bottom: 20px;
+right: 20px;
+z-index: 50;
+display: flex;
+flex-direction: column;
+align-items: flex-end;
+gap: 12px;
+pointer-events: none;
+}
+
+#buddy-panel {
+pointer-events: auto;
+}
+
+#buddy-bubble {
+transition: opacity 0.32s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+#buddy-bubble.is-touring {
+opacity: 0;
+transform: translateY(14px) scale(0.94);
+pointer-events: none;
+}
+#buddy-bubble.is-hidden {
+opacity: 0;
+transform: translateX(16px) scale(0.94);
+pointer-events: none;
+display: none;
+}
+
+#buddy-show-bubble-btn {
+position: fixed;
+z-index: 70;
+pointer-events: auto;
+}
+@keyframes labelFloat {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(-4px); }
+}
+.buddy-label-float {
+animation: labelFloat 2.4s ease-in-out infinite;
+}
+
+@keyframes buddyStartleJump {
+0% { transform: translate3d(0, 0, 0) scale(1); }
+32% { transform: translate3d(0, -28px, 0) scale(1.06, 0.94); }
+58% { transform: translate3d(0, 4px, 0) scale(0.97, 1.03); }
+80% { transform: translate3d(0, -7px, 0) scale(1.02, 0.98); }
+100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+#buddy-canvas-inner.is-startled {
+animation: buddyStartleJump 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#buddy-canvas-card {
+transition: opacity 0.35s ease, transform 0.35s ease;
+}
+#buddy-canvas-card.is-touring {
+background: rgba(10, 10, 15, 0.68);
+border-color: rgba(255, 79, 126, 0.38) !important;
+box-shadow:
+inset 0 12px 32px rgba(0, 0, 0, 0.72),
+0 20px 50px rgba(0, 0, 0, 0.45) !important;
+opacity: 0;
+transform: scale(0.92);
+pointer-events: none;
+}
+
+#buddy-dock-placeholder {
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.38s ease;
+}
+#buddy-canvas-card.is-touring #buddy-dock-placeholder {
+opacity: 1;
+}
+
+@keyframes dockPulse {
+0%, 100% { transform: scale(1); opacity: 0.45; }
+50% { transform: scale(1.16); opacity: 0.92; }
+}
+.dock-pulse-ring {
+animation: dockPulse 2.4s ease-in-out infinite;
+}
+
+#buddy-canvas-container {
+position: fixed;
+z-index: 60;
+pointer-events: auto;
+transform-origin: center center;
+transition:
+transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+filter 0.55s ease;
+will-change: transform;
+}
+#buddy-canvas-container.is-flying {
+filter: drop-shadow(0 30px 55px rgba(255, 46, 122, 0.35));
+}
+
+#buddy-canvas-inner {
+width: 100%;
+height: 100%;
+will-change: transform;
+}
+
+@keyframes buddyTourBob {
+0%, 100% { transform: translate3d(0, 0, 0); }
+50% { transform: translate3d(0, -10px, 0); }
+}
+#buddy-canvas-container.is-hovering-center #buddy-canvas-inner {
+animation: buddyTourBob 3.4s ease-in-out infinite;
+}
+
+#tour-card-wrapper {
+position: fixed;
+inset: 0;
+z-index: 55;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 20px;
+pointer-events: none;
+}
+#tour-card {
+pointer-events: none;
+opacity: 0;
+transform: translateY(38px) scale(0.92);
+transition:
+opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+transform 0.52s cubic-bezier(0.34, 1.38, 0.64, 1);
+}
+#tour-card-wrapper.is-active #tour-card {
+pointer-events: auto;
+opacity: 1;
+transform: translateY(0) scale(1);
+}
+
+@media (max-width: 639px) {
+#buddy-widget-root {
+bottom: 14px;
+right: 14px;
+left: 14px;
+align-items: flex-end;
+}
+#buddy-panel {
+width: 100%;
+max-width: 340px;
+}
+}
+
+/* === Intro-Wände (Logo-Style) === */
+#intro-overlay {
+position: fixed;
+inset: 0;
+z-index: 9999;
+pointer-events: none;
+overflow: hidden;
+}
+
+.intro-wall {
+position: absolute;
+left: 0;
+width: 100%;
+height: 50vh;
+background: linear-gradient(135deg, #09090b 0%, #17171c 60%, #1f1419 100%);
+transition: transform 1.05s cubic-bezier(0.76, 0, 0.24, 1);
+will-change: transform;
+}
+
+.intro-wall--top {
+top: 0;
+border-bottom: 2px solid #ff2e7a;
+box-shadow: 0 12px 45px rgba(255, 46, 122, 0.35);
+}
+
+.intro-wall--bottom {
+bottom: 0;
+border-top: 2px solid #ff4b2b;
+box-shadow: 0 -12px 45px rgba(255, 75, 43, 0.35);
+}
+
+/* Leuchtende Linie genau in der Mitte (Farbverlauf wie das B-Logo) */
+.intro-seam {
+position: absolute;
+top: 50%;
+left: 0;
+width: 100%;
+height: 4px;
+transform: translateY(-50%) scaleX(1);
+background: linear-gradient(90deg, #ff4b2b 0%, #ff2e7a 50%, #ff4f9a 100%);
+box-shadow: 0 0 24px rgba(255, 46, 122, 0.85), 0 0 55px rgba(255, 75, 43, 0.55);
+transition: opacity 0.35s ease, transform 0.5s ease;
+}
+
+/* BADESPEAK Schriftzug kurz in der Mitte */
+.intro-title {
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+font-family: 'Inter', sans-serif;
+font-size: clamp(2.2rem, 6vw, 4.8rem);
+font-weight: 800;
+letter-spacing: 0.14em;
+text-transform: uppercase;
+background: linear-gradient(90deg, #ff4b2b 0%, #ff2e7a 55%, #ff5c9e 100%);
+-webkit-background-clip: text;
+background-clip: text;
+color: transparent;
+filter: drop-shadow(0 0 22px rgba(255, 46, 122, 0.45));
+transition: opacity 0.35s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+white-space: nowrap;
+}
+
+/* Zustand: Öffnen (Wände fahren nach oben und unten weg) */
+#intro-overlay.is-opening .intro-seam {
+opacity: 0;
+transform: translateY(-50%) scaleX(1.15);
+}
+
+#intro-overlay.is-opening .intro-title {
+opacity: 0;
+transform: translate(-50%, -50%) scale(1.12);
+}
+
+#intro-overlay.is-opening .intro-wall--top {
+transform: translateY(-102%);
+}
+
+#intro-overlay.is-opening .intro-wall--bottom {
+transform: translateY(102%);
+}
+.badespeak-title {
+margin: 0;
+font-size: clamp(3rem, 7.2vw, 6.2rem);
+font-weight: 600;
+letter-spacing: 0.14em;
+color: #6b6b68;
+text-transform: uppercase;
+line-height: 1;
+}
+
+#hero-logo-3d {
+width: clamp(240px, 32vw, 420px);
+height: clamp(240px, 32vw, 420px);
+margin-top: 24px;
+position: relative;
+z-index: 2;
+}
+
+#hero-logo-3d canvas {
+width: 100% !important;
+height: 100% !important;
+display: block;
+}
