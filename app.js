@@ -4,22 +4,23 @@ import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 
 const GLB_URL = "./assets/Badespeakbuddy-v1.glb";
 const HERO_LOGO_URL = "./assets/badespeaklogo-v1.glb";
+const DISCORD_GUILD_ID = "1484684578852569178";
 
 const TOUR_STEPS = [
   {
     badge: "Step 1 of 3",
     title: "Our History",
-    body: "BADESPEAK used to be a TeamSpeak server where friends played CS:GO, Minecraft, and various other games. Since 2026, we decided to switch to Discord. Since then, we've brought many new people onto our server and are active every day."
+    body: "BADESPEAK used to be a TeamSpeak server where friends played CS:GO, Minecraft, and various other games. Since 2026, we moved to Discord and built an active daily community."
   },
   {
     badge: "Step 2 of 3",
     title: "Inside This Website",
-    body: "On this website, you'll find infos and fun facts about the founders of BADESPEAK, along with details about our server."
+    body: "Explore our server roles, @Miingostan clips and Spotify embeds, and the live online status of our Discord server."
   },
   {
     badge: "Step 3 of 3",
     title: "Join the Community",
-    body: "Feel free to join the Discord server — either through the Discord button on Buddy or any of the Discord buttons on the website. We'd love to welcome new people!"
+    body: "Jump into Discord anytime via Buddy or the Join buttons — new faces are always welcome."
   }
 ];
 
@@ -129,7 +130,6 @@ function syncCanvasToAnchor(instant = false) {
   if (baseRect.width === 0 || baseRect.height === 0) return;
 
   if (instant) buddyCanvasContainer.style.transition = 'none';
-
   buddyCanvasContainer.style.width = `${baseRect.width}px`;
   buddyCanvasContainer.style.height = `${baseRect.height}px`;
   buddyCanvasContainer.style.left = `${baseRect.left}px`;
@@ -173,12 +173,8 @@ function startSiteTour() {
 
   clearTimeout(tourPopTimer);
   clearTimeout(tourBobTimer);
-  tourPopTimer = setTimeout(() => {
-    if (isTourActive) tourCardWrapper.classList.add('is-active');
-  }, 360);
-  tourBobTimer = setTimeout(() => {
-    if (isTourActive) buddyCanvasContainer.classList.add('is-hovering-center');
-  }, 920);
+  tourPopTimer = setTimeout(() => { if (isTourActive) tourCardWrapper.classList.add('is-active'); }, 360);
+  tourBobTimer = setTimeout(() => { if (isTourActive) buddyCanvasContainer.classList.add('is-hovering-center'); }, 920);
 }
 
 function endSiteTour() {
@@ -186,14 +182,11 @@ function endSiteTour() {
   isTourActive = false;
   clearTimeout(tourPopTimer);
   clearTimeout(tourBobTimer);
-
   tourCardWrapper.classList.remove('is-active');
   buddyCanvasContainer.classList.remove('is-hovering-center');
   tourBackdrop.classList.remove('is-active');
-
   syncCanvasToAnchor(false);
   wavePulse = 0.5;
-
   setTimeout(() => {
     if (!isTourActive) {
       buddyCanvasContainer.classList.remove('is-flying');
@@ -207,16 +200,9 @@ function endSiteTour() {
 buddyTourBtn.addEventListener('click', startSiteTour);
 tourCloseX.addEventListener('click', endSiteTour);
 tourBackdrop.addEventListener('click', endSiteTour);
-window.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && isTourActive) endSiteTour();
-});
-tourPrevBtn.addEventListener('click', () => {
-  if (tourIndex > 0) { tourIndex--; renderTourStep(); wavePulse = 0.45; }
-});
-tourNextBtn.addEventListener('click', () => {
-  if (tourIndex < TOUR_STEPS.length - 1) { tourIndex++; renderTourStep(); wavePulse = 0.55; }
-  else endSiteTour();
-});
+window.addEventListener('keydown', e => { if (e.key === 'Escape' && isTourActive) endSiteTour(); });
+tourPrevBtn.addEventListener('click', () => { if (tourIndex > 0) { tourIndex--; renderTourStep(); wavePulse = 0.45; } });
+tourNextBtn.addEventListener('click', () => { if (tourIndex < TOUR_STEPS.length - 1) { tourIndex++; renderTourStep(); wavePulse = 0.55; } else endSiteTour(); });
 
 const DEFAULT_CAM_Z = 5.2;
 const TARGET_MODEL_SIZE = 2.38;
@@ -269,7 +255,6 @@ function normalizeAndCenter(object, targetSize = TARGET_MODEL_SIZE) {
 
 const dracoLoader = new DRACOLoader();
 dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/');
-
 const gltfLoader = new GLTFLoader();
 gltfLoader.setDRACOLoader(dracoLoader);
 
@@ -280,20 +265,10 @@ function createPlaceholderBuddy() {
   root.add(headPivot);
 
   const shellMat = new THREE.MeshStandardMaterial({ color: 0xe36274, roughness: 0.4, metalness: 0.1 });
-  const bezelMat = new THREE.MeshStandardMaterial({ color: 0x16161b, roughness: 0.32, metalness: 0.25 });
-  const screenMat = new THREE.MeshStandardMaterial({ color: 0x121216, roughness: 0.16, metalness: 0.45 });
   const eyeMat = new THREE.MeshStandardMaterial({ color: 0xff8ab0, emissive: 0xff2e7a, emissiveIntensity: 1.5 });
 
   const body = new THREE.Mesh(new THREE.BoxGeometry(1.9, 1.65, 1.2), shellMat);
   headPivot.add(body);
-
-  const bezel = new THREE.Mesh(new THREE.BoxGeometry(1.62, 1.36, 0.1), bezelMat);
-  bezel.position.set(0, 0.03, 0.58);
-  headPivot.add(bezel);
-
-  const screen = new THREE.Mesh(new THREE.BoxGeometry(1.38, 0.96, 0.06), screenMat);
-  screen.position.set(0, 0.14, 0.62);
-  headPivot.add(screen);
 
   const eyeGeo = new THREE.CircleGeometry(0.175, 32);
   const eyeL = new THREE.Mesh(eyeGeo, eyeMat);
@@ -307,10 +282,8 @@ function createPlaceholderBuddy() {
 }
 
 function clearCurrentModel() {
-  if (currentRoot) {
-    scene.remove(currentRoot);
-    currentRoot = null;
-  }
+  if (currentRoot) scene.remove(currentRoot);
+  currentRoot = null;
   activeHeadPivot = null;
 }
 
@@ -330,25 +303,18 @@ function loadBuddyFromURL(url) {
     gltf => {
       clearCurrentModel();
       const wrapper = new THREE.Group();
-      const model = gltf.scene;
-      wrapper.add(model);
+      wrapper.add(gltf.scene);
       normalizeAndCenter(wrapper, TARGET_MODEL_SIZE);
       scene.add(wrapper);
       currentRoot = wrapper;
-
       let foundPivot = null;
-      model.traverse(o => {
-        if (o.name === 'Head_Pivot' || o.name.toLowerCase() === 'head_pivot') foundPivot = o;
-      });
-
+      gltf.scene.traverse(o => { if (o.name === 'Head_Pivot' || o.name.toLowerCase() === 'head_pivot') foundPivot = o; });
       activeHeadPivot = foundPivot || wrapper;
       basePivotRot.copy(activeHeadPivot.rotation);
       buddyModelLabel.textContent = 'Badespeak Buddy';
     },
     undefined,
-    () => {
-      initPlaceholder();
-    }
+    () => initPlaceholder()
   );
 }
 
@@ -385,19 +351,11 @@ function animate() {
 
     if (!isTourActive && hasMovedMouse) {
       const rect = buddyCanvasContainer.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
-
-      const dx = mouse.x - centerX;
-      const dy = mouse.y - centerY;
-      const dist = Math.hypot(dx, dy);
-
-      if (dist > Math.min(DEADZONE_RADIUS, Math.min(rect.width, rect.height) * 0.45)) {
-        const normX = Math.max(-1, Math.min(1, dx / Math.max(window.innerWidth * 0.45, 280)));
-        const normY = Math.max(-1, Math.min(1, dy / Math.max(window.innerHeight * 0.45, 240)));
-
-        targetX = normY * 0.28;
-        targetY = normX * 0.42;
+      const dx = mouse.x - (rect.left + rect.width / 2);
+      const dy = mouse.y - (rect.top + rect.height / 2);
+      if (Math.hypot(dx, dy) > Math.min(DEADZONE_RADIUS, Math.min(rect.width, rect.height) * 0.45)) {
+        targetX = Math.max(-1, Math.min(1, dy / Math.max(window.innerHeight * 0.45, 240))) * 0.28;
+        targetY = Math.max(-1, Math.min(1, dx / Math.max(window.innerWidth * 0.45, 280))) * 0.42;
       }
     }
 
@@ -418,9 +376,58 @@ function animate() {
   renderer.render(scene, camera);
 }
 
+async function loadDiscordWidget() {
+  const countEl = document.getElementById('discord-online-count');
+  const listEl = document.getElementById('discord-members-list');
+  const joinLink = document.getElementById('discord-join-link');
+  if (!countEl || !listEl) return;
+
+  try {
+    const res = await fetch(`https://discord.com/api/guilds/${DISCORD_GUILD_ID}/widget.json`, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+
+    const onlineCount = typeof data.presence_count === 'number' ? data.presence_count : 0;
+    countEl.textContent = `${onlineCount} online on ${data.name || 'BADESPEAK'}`;
+    if (data.instant_invite && joinLink) joinLink.href = data.instant_invite;
+
+    const members = Array.isArray(data.members) ? data.members.slice(0, 12) : [];
+    if (members.length === 0) {
+      listEl.innerHTML = `<p class="discord-hint">No visible members online right now (or they are in voice).</p>`;
+      return;
+    }
+
+    listEl.innerHTML = members.map(member => {
+      const activity = member.game?.name ? `<div class="discord-member__game">${escapeHtml(member.game.name)}</div>` : '';
+      return `
+        <div class="discord-member">
+          <img src="${escapeHtml(member.avatar_url)}" alt="${escapeHtml(member.username)}" loading="lazy" />
+          <div style="min-width:0">
+            <div class="discord-member__name">${escapeHtml(member.username)}</div>
+            ${activity}
+          </div>
+        </div>
+      `;
+    }).join('');
+  } catch {
+    countEl.textContent = 'Widget disabled or unreachable';
+    listEl.innerHTML = `
+      <p class="discord-hint">
+        Enable <strong>Server Settings → Widget → Enable Server Widget</strong> in Discord to show live members here.
+      </p>
+    `;
+  }
+}
+
+function escapeHtml(str = '') {
+  return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   buddyCanvasContainer.style.cursor = 'pointer';
   syncCanvasToAnchor(true);
+  loadDiscordWidget();
+  setInterval(loadDiscordWidget, 60000);
 });
 
 window.addEventListener('load', () => {
@@ -430,21 +437,15 @@ window.addEventListener('load', () => {
   handleResize();
   animate();
 
-  // Intro-Wände nach kurzem Moment nach oben & unten öffnen
   const introOverlay = document.getElementById('intro-overlay');
   if (introOverlay) {
     setTimeout(() => {
       introOverlay.classList.add('is-opening');
-      setTimeout(() => {
-        introOverlay.remove();
-      }, 1200);
+      setTimeout(() => introOverlay.remove(), 1200);
     }, 550);
   }
 });
 
-// =========================================================
-// HERO 3D-LOGO (badespeaklogo-v1.glb) - rotiert nach rechts
-// =========================================================
 function initHeroLogo3D() {
   const container = document.getElementById('hero-logo-3d');
   if (!container) return;
@@ -482,16 +483,13 @@ function initHeroLogo3D() {
     HERO_LOGO_URL,
     gltf => {
       const wrapper = new THREE.Group();
-      const model = gltf.scene;
-      wrapper.add(model);
+      wrapper.add(gltf.scene);
       normalizeAndCenter(wrapper, 2.45);
       logoScene.add(wrapper);
       logoWrapper = wrapper;
     },
     undefined,
-    err => {
-      console.error('Fehler beim Laden von badespeaklogo-v1.glb:', err);
-    }
+    err => console.error('Failed to load badespeaklogo-v1.glb:', err)
   );
 
   window.addEventListener('resize', () => {
@@ -504,10 +502,7 @@ function initHeroLogo3D() {
 
   function animateLogo() {
     requestAnimationFrame(animateLogo);
-    if (logoWrapper) {
-      // Sehr langsame Drehung nach rechts
-      logoWrapper.rotation.y += 0.0025;
-    }
+    if (logoWrapper) logoWrapper.rotation.y += 0.0025;
     logoRenderer.render(logoScene, logoCamera);
   }
   animateLogo();
