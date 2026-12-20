@@ -1,20 +1,16 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BADESPEAK</title>
 
-  <!-- Deine eigene CSS-Datei -->
   <link rel="stylesheet" href="style.css" />
-
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -32,7 +28,6 @@
     };
   </script>
 
-  <!-- Three.js Import Map -->
   <script type="importmap">
     {
       "imports": {
@@ -44,52 +39,233 @@
 </head>
 <body>
 
-  <!-- Intro-Curtain: Zwei Wände, die nach oben und unten wegfahren -->
+  <!-- Floating Minimal Nav -->
+  <nav class="site-nav" aria-label="Primary navigation">
+    <a href="#top" class="site-nav__brand">BADESPEAK</a>
+    <div class="site-nav__links">
+      <a href="#about">Roles</a>
+      <a href="#founders">Media</a>
+      <a href="#server">Live Discord</a>
+      <a href="https://dsc.gg/badespeak" target="_blank" rel="noopener noreferrer" class="site-nav__cta">Join</a>
+    </div>
+  </nav>
+
+  <!-- Intro Curtain -->
   <div id="intro-overlay" aria-hidden="true">
     <div class="intro-wall intro-wall--top"></div>
     <div class="intro-wall intro-wall--bottom"></div>
     <div class="intro-seam"></div>
     <div class="intro-center">
       <div class="intro-title">BADESPEAK</div>
-      <div class="intro-b-logo">B</div>
     </div>
   </div>
 
-  <!-- Seite 1: Hero -->
-  <main class="badespeak-hero">
+  <!-- Page 1: Hero -->
+  <main class="badespeak-hero" id="top">
+    <span class="hero-kicker">COMMUNITY · VOICE · CHAOS</span>
     <h1 class="badespeak-title">BADESPEAK</h1>
     <div id="hero-logo-3d" aria-label="BADESPEAK 3D Logo"></div>
-    <p class="badespeak-subtext">VOLVO PLS FIX CS2</p>
+
+    <div class="hero-ticker" aria-label="Game rotation and patch tracker">
+      <span class="hero-ticker__badge">VOLVO PLS FIX CS2</span>
+      <span class="hero-ticker__sep">•</span>
+      <span>CS2</span>
+      <span class="hero-ticker__sep">•</span>
+      <span>Minecraft SMP</span>
+      <span class="hero-ticker__sep">•</span>
+      <span>FL Studio Nights</span>
+    </div>
   </main>
 
-  <!-- Seite 2 (dunkel) -->
+  <!-- Page 2 (dark): Roles -->
   <section class="badespeak-section" id="about">
-    <div class="badespeak-section-inner">
-      <h2>Über BADESPEAK</h2>
+    <div class="badespeak-section-inner badespeak-section-inner--wide">
+      <span class="section-eyebrow">SERVER HIERARCHY</span>
+      <h2>Roles &amp; Crew</h2>
       <p>
-        Hier kannst du deinen Text, Bilder oder Infos über die Entstehung einfügen.
-        Dein Badespeak Buddy bleibt beim Scrollen unten rechts fixiert.
+        From old TeamSpeak nights to daily Discord madness: the roles that keep BADESPEAK alive.
       </p>
+
+      <div class="roles-grid" aria-label="BADESPEAK Roles">
+        <article class="role-card" style="--role-color: #ff2e7a;">
+          <div class="role-card__head">
+            <span class="role-dot"></span>
+            <h3>badespeakowner</h3>
+            <span class="role-count">3</span>
+          </div>
+          <p>Founders &amp; masterminds behind BADESPEAK. Calling the shots and starting the wildest lobbies.</p>
+        </article>
+
+        <article class="role-card" style="--role-color: #facc15;">
+          <div class="role-card__head">
+            <span class="role-dot"></span>
+            <h3>discord mod</h3>
+            <span class="role-count">2</span>
+          </div>
+          <p>Keeping order, handling support, and protecting the vibe across text and voice.</p>
+        </article>
+
+        <article class="role-card" style="--role-color: #10b981;">
+          <div class="role-card__head">
+            <span class="role-dot"></span>
+            <h3>folk supreme</h3>
+            <span class="role-count">3</span>
+          </div>
+          <p>Day-one legends of the crew — always ready when the volume goes up.</p>
+        </article>
+
+        <article class="role-card" style="--role-color: #22c55e;">
+          <div class="role-card__head">
+            <span class="role-dot"></span>
+            <h3>folk</h3>
+            <span class="role-count">9</span>
+          </div>
+          <p>Regulars with a permanent seat in the squad rotation.</p>
+        </article>
+
+        <article class="role-card" style="--role-color: #3b82f6;">
+          <div class="role-card__head">
+            <span class="role-dot"></span>
+            <h3>bade speaker</h3>
+            <span class="role-count">60</span>
+          </div>
+          <p>The heart of the server — everyone hanging out in the BADESPEAK ecosystem.</p>
+        </article>
+
+        <article class="role-card" style="--role-color: #9ca3af;">
+          <div class="role-card__head">
+            <span class="role-dot"></span>
+            <h3>bot</h3>
+            <span class="role-count">7</span>
+          </div>
+          <p>Automation, music, moderation, and background utilities.</p>
+        </article>
+
+        <article class="role-card" style="--role-color: #94a3b8;">
+          <div class="role-card__head">
+            <span class="role-dot"></span>
+            <h3>fl demon</h3>
+            <span class="role-count">6</span>
+          </div>
+          <p>FL Studio producers, beatmakers, and late-night sound designers.</p>
+        </article>
+
+        <article class="role-card" style="--role-color: #ec4899;">
+          <div class="role-card__head">
+            <span class="role-dot"></span>
+            <h3>Server Booster</h3>
+            <span class="role-count">0</span>
+          </div>
+          <p>Powering up audio quality and perks — open slot for the next booster.</p>
+        </article>
+
+        <article class="role-card" style="--role-color: #8b5cf6;">
+          <div class="role-card__head">
+            <span class="role-dot"></span>
+            <h3>smp member</h3>
+            <span class="role-count">10</span>
+          </div>
+          <p>Building, grinding, and causing controlled chaos on the BADESPEAK SMP.</p>
+        </article>
+      </div>
     </div>
   </section>
 
-  <!-- Seite 3 (hell) -->
+  <!-- Page 3 (light): Media, YouTube & Spotify -->
   <section class="badespeak-section badespeak-section--light" id="founders">
-    <div class="badespeak-section-inner">
-      <h2>Die Gründer</h2>
+    <div class="badespeak-section-inner badespeak-section-inner--wide">
+      <span class="section-eyebrow section-eyebrow--dark">SOUND &amp; HIGHLIGHTS</span>
+      <h2>Clips, Channel &amp; Sound</h2>
       <p>
-        Hier kommen die Vorstellungen und Fun Facts über euch rein.
+        Fresh from the BADESPEAK orbit: featured clips, <strong>@Miingostan</strong> on YouTube, and the artist player on Spotify.
       </p>
+
+      <div class="media-layout">
+        <div class="media-videos">
+          <div class="embed-card">
+            <div class="embed-card__ratio">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/kPQdQk9DnBk"
+                title="BADESPEAK YouTube Clip 1"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+
+          <div class="embed-card">
+            <div class="embed-card__ratio">
+              <iframe
+                src="https://www.youtube-nocookie.com/embed/ShmdUhghZHA"
+                title="BADESPEAK YouTube Clip 2"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+
+          <a
+            href="https://www.youtube.com/@Miingostan"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="channel-banner"
+          >
+            <span>YouTube Channel: <strong>@Miingostan</strong></span>
+            <span>Open channel →</span>
+          </a>
+        </div>
+
+        <div class="embed-card embed-card--spotify">
+          <iframe
+            data-testid="embed-iframe"
+            style="border-radius:12px"
+            src="https://open.spotify.com/embed/artist/2xP8RGxV45FOCa041VBNkp?utm_source=generator&theme=0&si=1a8a93fb78d6460c"
+            width="100%"
+            height="352"
+            frameBorder="0"
+            allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Seite 4 (dunkel) -->
+  <!-- Page 4 (dark): Live Discord -->
   <section class="badespeak-section" id="server">
-    <div class="badespeak-section-inner">
-      <h2>Unser Discord</h2>
+    <div class="badespeak-section-inner badespeak-section-inner--wide">
+      <span class="section-eyebrow">LIVE TELEMETRY</span>
+      <h2>Discord Server</h2>
       <p>
-        Hier kannst du noch Server-Infos, Links oder einen eigenen Discord-Button platzieren.
+        Real-time online status powered by the Discord Server Widget.
       </p>
+
+      <div class="discord-live-panel" data-guild-id="1484684578852569178">
+        <div class="discord-live-panel__top">
+          <div class="discord-status-pill">
+            <span class="discord-status-dot"></span>
+            <span id="discord-online-count">Loading online status…</span>
+          </div>
+          <a
+            id="discord-join-link"
+            href="https://dsc.gg/badespeak"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="discord-join-btn"
+          >
+            Join Discord
+          </a>
+        </div>
+
+        <div id="discord-members-list" class="discord-members-grid" aria-live="polite">
+          <p class="discord-hint">
+            If no members show up, enable <strong>Server Settings → Widget → Enable Server Widget</strong> in Discord.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -115,7 +291,7 @@
         Our History
       </h2>
       <p id="tour-body" class="mt-3 text-sm leading-relaxed text-zinc-300 sm:text-base">
-        BADESPEAK used to be a TeamSpeak server where friends played CS:GO, Minecraft, and various other games. Since 2026, we decided to switch to Discord. Since then, we've brought many new people onto our server and are active every day.
+        BADESPEAK used to be a TeamSpeak server where friends played CS:GO, Minecraft, and various other games. Since 2026, we moved to Discord and grew an active daily crew.
       </p>
 
       <div id="tour-dots" class="mt-5 flex items-center justify-center gap-2 sm:justify-start"></div>
@@ -165,24 +341,14 @@
           </div>
           <a href="https://dsc.gg/badespeak" target="_blank" rel="noopener noreferrer" class="mt-3.5 flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#5865F2] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#4752c4]">
             Join Discord Server
-            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/>
-            </svg>
           </a>
         </div>
 
         <div class="mt-4 grid grid-cols-2 gap-2">
           <button id="buddy-discord-btn" type="button" class="flex items-center justify-center gap-1.5 rounded-xl bg-[#5865F2] px-3 py-2 text-xs font-semibold text-white shadow-[0_0_16px_rgba(88,101,242,0.35)] transition hover:bg-[#4752c4]">
-            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M20.317 4.369A19.791 19.791 0 0 0 15.885 3c-.191.328-.403.77-.552 1.116a18.27 18.27 0 0 0-5.487 0A12.64 12.64 0 0 0 9.29 3a19.736 19.736 0 0 0-4.435 1.372C2.054 8.532 1.294 12.59 1.673 16.592a19.91 19.91 0 0 0 5.44 2.742c.439-.596.83-1.228 1.167-1.893a12.82 12.82 0 0 1-1.838-.882c.154-.112.305-.229.45-.349a14.12 14.12 0 0 0 12.01 0c.146.12.297.237.45.349-.591.349-1.21.644-1.84.883.337.664.728 1.296 1.167 1.892a19.86 19.86 0 0 0 5.442-2.742c.446-4.636-.762-8.657-3.204-12.223ZM9.342 14.132c-1.058 0-1.926-.965-1.926-2.151 0-1.186.85-2.151 1.926-2.151 1.076 0 1.943.965 1.926 2.151 0 1.186-.85 2.151-1.926 2.151Zm7.11 0c-1.058 0-1.926-.965-1.926-2.151 0-1.186.85-2.151 1.926-2.151 1.076 0 1.943.965 1.926 2.151 0 1.186-.85 2.151-1.926 2.151Z"/>
-            </svg>
             Discord
           </button>
-
           <button id="buddy-tour-btn" type="button" class="flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#ff5d78] to-[#ff2e7a] px-3 py-2 text-xs font-semibold text-white shadow-[0_0_18px_rgba(255,46,122,0.4)] transition hover:brightness-110">
-            <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-            </svg>
             Site Tour
           </button>
         </div>
@@ -214,7 +380,6 @@
     </div>
   </div>
 
-  <!-- Dein JavaScript als Modul -->
   <script type="module" src="app.js"></script>
 </body>
 </html>
