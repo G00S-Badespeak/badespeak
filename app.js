@@ -6,6 +6,34 @@ const GLB_URL = "./assets/Badespeakbuddy-v1.glb";
 const HERO_LOGO_URL = "./assets/badespeaklogo-v1.glb";
 const DISCORD_GUILD_ID = "1484684578852569178";
 
+// Lege diese MP3-Dateien in deinen Ordner ./assets/sounds/
+const TENSE_SOUNDS = {
+  green: "./assets/sounds/green.mp3",
+  aloneRamp: "./assets/sounds/me_say_alone.mp3",
+  keyboard: "./assets/sounds/keyboard.mp3",
+  beyblade: "./assets/sounds/beyblade.mp3",
+  flugsound: "./assets/sounds/Flugsound.mp3"
+};
+
+let activeAudio = null;
+function playTenseSound(key, volume = 0.45) {
+  const src = TENSE_SOUNDS[key];
+  if (!src) return;
+  try {
+    if (activeAudio) {
+      activeAudio.pause();
+      activeAudio.currentTime = 0;
+    }
+    activeAudio = new Audio(src);
+    activeAudio.volume = volume;
+    activeAudio.play().catch(() => {
+      // Browser hat Autoplay blockiert oder Datei fehlt in ./assets/sounds/
+    });
+  } catch (err) {
+    console.warn("Sound konnte nicht abgespielt werden:", err);
+  }
+}
+
 const TOUR_STEPS = [
   {
     badge: "Step 1 of 3",
@@ -428,6 +456,183 @@ document.addEventListener('DOMContentLoaded', () => {
   syncCanvasToAnchor(true);
   loadDiscordWidget();
   setInterval(loadDiscordWidget, 60000);
+
+  // Tense1983 Sound-Trigger verbinden
+  const tickerBadge = document.querySelector('.hero-ticker__badge');
+  if (tickerBadge) {
+    tickerBadge.style.cursor = 'pointer';
+    tickerBadge.title = 'Click for a CS:GO classic';
+    tickerBadge.addEventListener('click', () => playTenseSound('green', 0.45));
+  }
+
+  const bangerSticker = document.querySelector('.cb-sticker');
+  if (bangerSticker) {
+    bangerSticker.style.pointerEvents = 'auto';
+    bangerSticker.style.cursor = 'pointer';
+    bangerSticker.title = 'Me say alone ramp!';
+    bangerSticker.addEventListener('click', () => playTenseSound('aloneRamp', 0.45));
+  }
+
+  document.querySelectorAll('.role-card').forEach(card => {
+    const title = card.querySelector('h3')?.textContent.trim().toLowerCase();
+    if (title === 'badespeakowner') {
+      card.style.cursor = 'pointer';
+      card.title = 'Keyboard smash!';
+      card.addEventListener('click', () => playTenseSound('keyboard', 0.35));
+    }
+  });
+
+  // === Geheimes Easter Egg: Pinke LED in der Buddy-Sprechblase ===
+  const buddyLed = document.querySelector('#buddy-bubble .bg-pink-500.rounded-full');
+  let isUpsideDownChaos = false;
+  let lettersPrepared = false;
+  let lastLetterSound = 0;
+
+  function playWhooshPop() {
+    const now = performance.now();
+    if (now - lastLetterSound < 65) return; // Spam-Schutz
+    lastLetterSound = now;
+    try {
+      const sfx = new Audio(TENSE_SOUNDS.flugsound);
+      sfx.volume = 0.4;
+      sfx.play().catch(() => {});
+    } catch {
+      // Sound konnte nicht abgespielt werden
+    }
+  }
+
+  function wrapAllTextInLetters() {
+    if (lettersPrepared) return;
+    lettersPrepared = true;
+    const targets = document.querySelectorAll(
+      'main h1, .hero-kicker, .hero-ticker span, section h2, section h3, section p, .section-eyebrow, .site-nav a, .shop-price, .shop-btn, .channel-banner span, .cmd-chip span'
+    );
+    targets.forEach(el => {
+      if (el.closest('#buddy-widget-root')) return;
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      const textNodes = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.nodeValue && node.nodeValue.trim().length > 0) {
+          textNodes.push(node);
+        }
+      }
+      textNodes.forEach(textNode => {
+        const frag = document.createDocumentFragment();
+        for (const ch of textNode.nodeValue) {
+          if (ch === ' ' || ch === '\n' || ch === '\t') {
+            frag.appendChild(document.createTextNode(ch));
+          } else {
+            const span = document.createElement('span');
+            span.className = 'chaos-letter';
+            span.textContent = ch;
+            span.style.display = 'inline-block';
+            frag.appendChild(span);
+          }
+        }
+        textNode.parentNode.replaceChild(frag, textNode);
+      });
+    });
+  }
+
+  function spawnFlyingClone(letter) {
+    const rect = letter.getBoundingClientRect();
+    const computed = window.getComputedStyle(letter);
+
+    const clone = document.createElement('span');
+    clone.textContent = letter.textContent;
+    clone.className = 'flying-letter-clone';
+    clone.style.position = 'fixed';
+    clone.style.left = `${rect.left}px`;
+    clone.style.top = `${rect.top}px`;
+    clone.style.fontFamily = computed.fontFamily;
+    clone.style.fontSize = computed.fontSize;
+    clone.style.fontWeight = computed.fontWeight;
+    clone.style.color = computed.color;
+    clone.style.lineHeight = '1';
+    clone.style.margin = '0';
+    clone.style.padding = '0';
+    clone.style.pointerEvents = 'none';
+    clone.style.zIndex = '99999';
+    clone.style.willChange = 'transform, opacity';
+    clone.style.transformOrigin = 'center center';
+    clone.style.transform = 'translate3d(0, 0, 0) scale(1)';
+    clone.style.opacity = '1';
+    clone.style.transition = 'transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease-out';
+
+    document.documentElement.appendChild(clone);
+
+    const dx = (Math.random() - 0.5) * 140;
+    const dy = (Math.random() - 0.5) * 140;
+    const rot = (Math.random() - 0.5) * 90;
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        clone.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(${rot}deg) scale(7.5)`;
+        clone.style.opacity = '0';
+      });
+    });
+
+    setTimeout(() => clone.remove(), 700);
+  }
+
+  if (buddyLed) {
+    buddyLed.style.cursor = 'pointer';
+    buddyLed.style.pointerEvents = 'auto';
+    buddyLed.title = 'Do NOT press this LED...';
+
+    buddyLed.addEventListener('click', (e) => {
+      e.stopPropagation();
+      isUpsideDownChaos = !isUpsideDownChaos;
+
+      document.body.style.transition = 'transform 0.75s cubic-bezier(0.34, 1.56, 0.64, 1)';
+      document.body.style.transformOrigin = 'center center';
+
+      if (isUpsideDownChaos) {
+        wrapAllTextInLetters();
+        document.body.style.transform = 'rotate(180deg)';
+        playWhooshPop();
+      } else {
+        document.body.style.transform = '';
+        document.querySelectorAll('.chaos-letter.is-yeeted').forEach(l => {
+          l.classList.remove('is-yeeted');
+          l.style.opacity = '';
+        });
+        document.querySelectorAll('.flying-letter-clone').forEach(c => c.remove());
+      }
+    });
+  }
+
+  // Sauberer Klon-Flug: Ruckelfrei per GPU, ohne das Layout zu zerstören
+  document.addEventListener('pointerover', (e) => {
+    if (!isUpsideDownChaos) return;
+    const letter = e.target.closest?.('.chaos-letter');
+    if (!letter || letter.classList.contains('is-yeeted')) return;
+
+    letter.classList.add('is-yeeted');
+    spawnFlyingClone(letter);
+    letter.style.opacity = '0';
+    playWhooshPop();
+  });
+
+  const toastEl = document.getElementById('cmd-copy-toast');
+  let toastTimer = null;
+  document.querySelectorAll('.cmd-chip').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const cmd = btn.getAttribute('data-cmd');
+      if (!cmd) return;
+      try {
+        await navigator.clipboard.writeText(cmd);
+        if (toastEl) toastEl.textContent = `Copied "${cmd}" — paste it in Discord!`;
+      } catch {
+        if (toastEl) toastEl.textContent = `Type "${cmd}" in Discord to use it.`;
+      }
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        if (toastEl) toastEl.textContent = '';
+      }, 2600);
+    });
+  });
 });
 
 window.addEventListener('load', () => {
@@ -478,6 +683,35 @@ function initHeroLogo3D() {
   logoScene.add(logoRimLight);
 
   let logoWrapper = null;
+  let logoSpinBoost = 0;
+  let isHoldingLogo = false;
+  let holdSoundTimer = null;
+
+  container.style.cursor = 'pointer';
+  container.title = 'Hold to spin! (3s for a surprise)';
+
+  const stopLogoHold = () => {
+    isHoldingLogo = false;
+    clearTimeout(holdSoundTimer);
+    holdSoundTimer = null;
+  };
+
+  container.addEventListener('pointerdown', () => {
+    isHoldingLogo = true;
+    logoSpinBoost = Math.max(logoSpinBoost, 0.25);
+
+    clearTimeout(holdSoundTimer);
+    holdSoundTimer = setTimeout(() => {
+      if (isHoldingLogo) {
+        playTenseSound('beyblade', 0.5);
+        logoSpinBoost = 0.65;
+      }
+    }, 3000);
+  });
+
+  window.addEventListener('pointerup', stopLogoHold);
+  container.addEventListener('pointercancel', stopLogoHold);
+  container.addEventListener('pointerleave', stopLogoHold);
 
   gltfLoader.load(
     HERO_LOGO_URL,
@@ -502,7 +736,15 @@ function initHeroLogo3D() {
 
   function animateLogo() {
     requestAnimationFrame(animateLogo);
-    if (logoWrapper) logoWrapper.rotation.y += 0.0025;
+    if (logoWrapper) {
+      if (isHoldingLogo) {
+        logoSpinBoost = Math.min(logoSpinBoost + 0.015, 0.6);
+      } else {
+        logoSpinBoost *= 0.92;
+        if (logoSpinBoost < 0.0005) logoSpinBoost = 0;
+      }
+      logoWrapper.rotation.y += 0.0025 + logoSpinBoost;
+    }
     logoRenderer.render(logoScene, logoCamera);
   }
   animateLogo();
